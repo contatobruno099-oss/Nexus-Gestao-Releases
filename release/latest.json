@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "version": "2.4.4",
+  "notes": "Nexus Jr mais rÃ¡pida e automÃ¡tica\n\n- A preparaÃ§Ã£o do Nexus Jr comeÃ§a automaticamente apÃ³s a entrada no programa, sem login adicional e sem cobranÃ§a de API.\n- Computadores com 16 GB passam a usar a configuraÃ§Ã£o compacta, evitando paginaÃ§Ã£o excessiva e esperas de vÃ¡rios minutos.\n- Perguntas calculÃ¡veis pelos dados do Nexus recebem resposta imediata; se a anÃ¡lise complementar atrasar, a resposta segura jÃ¡ calculada Ã© preservada.\n- O tempo mÃ¡ximo de espera foi reduzido e o contexto enviado para anÃ¡lise ficou mais enxuto, sem perder os dados autorizados do programa.\n- Perguntas sensÃ­veis sem fonte oficial recebem uma resposta limitada e transparente, sem prazos ou regras inventadas.\n- O atalho lateral ganhou mascote, cÃ­rculos de fundo, estados visuais e aparÃªncia clara de botÃ£o nos temas claro e escuro.",
+  "publishedAt": "2026-08-15T23:27:31Z",
+  "fileName": "Nexus-Gestao-Instalador.exe",
+  "sizeBytes": 11733113,
+  "sha256": "a5ac909dec5e9c6a15cefae6a216b51589f1cd7561e66ed110adec05ff7cd656",
+  "signature": "Lj2hq9t8D6E62KlT36CDwWjATV3m_s__aX0L6lkm5ORi5UnKYF-fWjqxF2mp88aF2cUmCe7VReSXGK41QsDxBA"
+}
