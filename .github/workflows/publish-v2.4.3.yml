@@ -1,0 +1,58 @@
+name: Publicar Nexus Gestão 2.4.3
+
+on:
+  push:
+    branches:
+      - automation/publish-v2.4.3
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter pacote versionado
+        uses: actions/checkout@v4
+
+      - name: Validar versão, tamanho e SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(jq -r '.version' release/latest.json)" = "2.4.3"
+          expected_size="$(jq -r '.sizeBytes' release/latest.json)"
+          actual_size="$(stat -c '%s' release/Nexus-Gestao-Instalador.exe)"
+          test "$expected_size" = "$actual_size"
+          expected_sha="$(jq -r '.sha256' release/latest.json)"
+          actual_sha="$(sha256sum release/Nexus-Gestao-Instalador.exe | cut -d ' ' -f 1)"
+          test "$expected_sha" = "$actual_sha"
+
+      - name: Criar Release pública assinada
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v2.4.3"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" \
+              release/latest.json \
+              release/Nexus-Gestao-Instalador.exe \
+              --clobber \
+              --repo "$GITHUB_REPOSITORY"
+            gh release edit "$tag" \
+              --latest \
+              --title "Nexus Gestão 2.4.3" \
+              --notes-file release/notes.md \
+              --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$tag" \
+              release/latest.json \
+              release/Nexus-Gestao-Instalador.exe \
+              --latest \
+              --target "$GITHUB_SHA" \
+              --title "Nexus Gestão 2.4.3" \
+              --notes-file release/notes.md \
+              --repo "$GITHUB_REPOSITORY"
+          fi

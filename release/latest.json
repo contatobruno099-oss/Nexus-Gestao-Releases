@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "version": "2.4.3",
+  "notes": "Corrige o atualizador automático para comparar GitHub e rede e sempre aplicar a versão mais recente.",
+  "publishedAt": "2026-08-15T19:46:35Z",
+  "fileName": "Nexus-Gestao-Instalador.exe",
+  "sizeBytes": 11732993,
+  "sha256": "8dcacc61f7ba7851faedfa13d90ea15c501304d5eea3fd8db412c4b07454a3f8",
+  "signature": "yj7JpBA4v1U__JU2-SLRCUiAtvV-OcdII5bvtG7c0Nx0DIYLknW-tQ0jFTnVNV4bJsiUlDcpyqQ7IuGa1bjZAA"
+}
