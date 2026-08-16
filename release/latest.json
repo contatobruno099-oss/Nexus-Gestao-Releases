@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "version": "2.4.5",
+  "notes": "Nexus Jr com respostas verificadas\n\n- Toda pergunta passa pelo motor do Nexus Jr; respostas genéricas do módulo não substituem mais a solicitação feita.\n- Perguntas de lógica e múltiplas condições são resolvidas com verificação de cada restrição antes da resposta.\n- Consultas de Performance R&S recebem o recorte correspondente à pergunta, incluindo vínculo, empresa e competência.\n- O atalho lateral do Nexus Jr ficou mais compacto, preservando o mascote e a aparência de botão.\n- A publicação agora preserva corretamente os acentos das mensagens de atualização.",
+  "publishedAt": "2026-08-16T01:43:16Z",
+  "fileName": "Nexus-Gestao-Instalador.exe",
+  "sizeBytes": 11733924,
+  "sha256": "85f39ab4030076cbbbb212765dbcb044c4d6940b1d815ed9d35198d9da6031d3",
+  "signature": "Hl57dUqHZLIvhpICfaKsMsZrSm7GHM3WQCwMBsACPYTXBJgWqD1EE1lpp1gN0_KLwrAz42Gixu0eUdPy94c7Bg"
+}
