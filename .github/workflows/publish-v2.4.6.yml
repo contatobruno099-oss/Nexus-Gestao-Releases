@@ -1,0 +1,57 @@
+name: Publicar Nexus Gestão 2.4.6
+
+on:
+  push:
+    branches:
+      - codex/publish-v2.4.6
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar os arquivos da publicação
+        uses: actions/checkout@v4
+
+      - name: Validar manifesto e instalador
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          release = Path("release")
+          installer = release / "Nexus-Gestao-Instalador.exe"
+          manifest = json.loads((release / "latest.json").read_text(encoding="utf-8"))
+          digest = hashlib.sha256(installer.read_bytes()).hexdigest()
+
+          assert manifest["version"] == "2.4.6", manifest["version"]
+          assert manifest["fileName"] == installer.name, manifest["fileName"]
+          assert manifest["sizeBytes"] == installer.stat().st_size, manifest["sizeBytes"]
+          assert manifest["sha256"].lower() == digest, manifest["sha256"]
+          assert manifest.get("signature"), "assinatura ausente"
+          print(f"Pacote validado: {installer.stat().st_size} bytes, sha256={digest}")
+          PY
+
+      - name: Criar ou atualizar a release pública
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v2.4.6"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" release/latest.json release/Nexus-Gestao-Instalador.exe --clobber
+            gh release edit "$tag" --title "Nexus Gestão 2.4.6" --notes-file release/notes.md --latest
+          else
+            gh release create "$tag" release/latest.json release/Nexus-Gestao-Instalador.exe \
+              --title "Nexus Gestão 2.4.6" \
+              --notes-file release/notes.md \
+              --latest \
+              --target "$GITHUB_SHA"
+          fi
