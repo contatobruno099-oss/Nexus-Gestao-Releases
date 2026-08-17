@@ -1,7 +1,7 @@
-# Nexus Gestão 2.4.6
+# Nexus Gestão 2.4.7
 
-- A Nexus Jr responde consultas de contratos intermitentes pelo vínculo, competência e empresa mencionados na pergunta.
-- O realizado oficial deixa de ser substituído pelo resumo genérico de vagas abertas.
-- Perguntas gerais e de lógica carregam apenas o contexto necessário, reduzindo sensivelmente o tempo de resposta.
-- Percentuais, relações algébricas e sequências recebem conferência explícita antes da conclusão.
-- O tempo máximo de espera foi reduzido e respostas parciais válidas continuam preservadas.
+- O Nexus Jr mantém o contexto de cada aba de conversa, inclusive quando o usuário corrige a data de referência.
+- Perguntas atuais consultam fontes online e placares só são aceitos quando aparecem explicitamente nas evidências encontradas.
+- A janela abre em tela cheia real e escolhe o zoom automaticamente conforme a resolução do monitor.
+- Todos os setores e o Nexus Jr receberam atalhos diretos com `Alt` e letras mnemônicas.
+- O Performance R&S usa a nova tabela fixa de bonificação pela meta mensal do time, separando recrutadoras, Destaque Nexus e DP, com teto em 100%.

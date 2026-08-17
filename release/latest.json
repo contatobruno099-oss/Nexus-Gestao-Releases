@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "2.4.6",
-  "notes": "Nexus Jr com respostas rápidas e relacionadas à pergunta\n\n- Consultas de contratos intermitentes agora respeitam vínculo, competência e empresa mencionados na própria pergunta.\n- “Demanda” não é mais confundida com o resumo semanal quando o pedido trata do realizado por tipo de vínculo.\n- Perguntas gerais e de lógica recebem somente o contexto necessário, sem carregar todos os módulos do Nexus.\n- Cálculos de percentuais, relações algébricas e sequências passam por instruções explícitas de conferência antes da conclusão.\n- O tempo máximo de espera foi reduzido, mantendo respostas parciais quando houver conteúdo válido.",
-  "publishedAt": "2026-08-16T21:29:12Z",
+  "version": "2.4.7",
+  "notes": "Nexus Jr mantém o contexto de cada conversa e consulta fontes online para perguntas atuais. Placares só são informados quando aparecem explicitamente nas evidências encontradas, evitando inferências e contradições.\n\nA janela agora abre em tela cheia real, com zoom automático conforme a resolução. Todos os setores e o Nexus Jr receberam atalhos diretos mais simples.\n\nO Performance R&S passa a calcular a bonificação pela meta mensal do time inteiro, usando as novas faixas fixas para recrutadoras, Destaque Nexus e DP, com teto em 100%.",
+  "publishedAt": "2026-08-17T12:57:04Z",
   "fileName": "Nexus-Gestao-Instalador.exe",
-  "sizeBytes": 11737003,
-  "sha256": "8d73908d4acaa04f92d54b8963d2a79b614f6f9c0c9162045f7d8e5b8eae153f",
-  "signature": "RZFUnlyvf6Nz2VNjz0oMoDQ00Ajk1SWAV0ZvaqWCg8aj9lY_wPvgQp0iod5LRUWmvpTTmtamZMGpXl48EGS7DQ"
+  "sizeBytes": 11768622,
+  "sha256": "ceb69ae279c67a576b67311ac856ee85568bb02a6aa63c80dde947571f77f2bb",
+  "signature": "XiDV_Q5UFhry_IWXsEI8zlF4S077tFVEPjpdi0m-CibvpRUZxOBEEp8MFq62xYUqL4h8gEtjcI3QJIDZ27i2BQ"
 }
